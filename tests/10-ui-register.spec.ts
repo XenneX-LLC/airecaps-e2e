@@ -6,7 +6,6 @@ test.describe('UI - Registration', () => {
     const password = 'TestPass123!';
 
     await page.goto('/registration');
-    await page.evaluate(() => localStorage.setItem('onboarding_completed', 'true'));
     await page.waitForSelector('ion-input[formcontrolname="email"]', { timeout: 15000 });
 
     // Type email (keyboard.type triggers Angular reactive form change detection)
@@ -32,9 +31,8 @@ test.describe('UI - Registration', () => {
     await expect(submitBtn).toBeEnabled({ timeout: 5000 });
     await submitBtn.click();
 
-    // Should redirect to tabs after registration
-    await page.waitForURL('**/tabs/**', { timeout: 15000 });
-    expect(page.url()).toContain('/tabs/');
+    // New accounts always go to onboarding first
+    await page.waitForURL('**/onboarding', { timeout: 15000 });
   });
 
   test('registration page renders all fields', async ({ page }) => {
